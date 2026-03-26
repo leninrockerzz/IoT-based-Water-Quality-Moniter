@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Water Quality Monitoring</title>
+    <!-- Modern font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Site Navigation -->
+    <nav class="site-navbar">
+        <div class="nav-container">
+            <div class="navbar-brand">
+                <span class="logo-icon">💧</span>
+                <span class="logo-text">Aqua<span class="text-highlight">Sense</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active">Dashboard</a></li>
+                <li><a href="#" class="nav-link">Analytics</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="dashboard-wrapper">
+        <header class="header">
+            <div>
+                <h1>Water Quality Monitor</h1>
+                <p class="subtitle">Live Sensor Analytics</p>
+            </div>
+        </header>
+
+        <section class="live-data-section">
+            <!-- pH Card -->
+            <div class="card metric-card">
+                <div class="card-header">
+                    <h3 class="card-title">CURRENT PH LEVEL</h3>
+                </div>
+                <div class="value-container">
+                    <div class="value" id="current-ph">--</div>
+                </div>
+                <!-- Line chart gradient right inside card -->
+                <div class="mini-chart-container">
+                    <canvas id="phChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Turbidity Card -->
+            <div class="card metric-card">
+                <div class="card-header">
+                    <h3 class="card-title">TURBIDITY</h3>
+                </div>
+                <div class="value-container">
+                    <div class="value" id="current-turbidity">--</div>
+                    <span class="unit">NTU</span>
+                </div>
+                <div class="mini-chart-container">
+                    <canvas id="turbidityChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- System Status Card -->
+            <div class="card status-card">
+                <div class="card-header">
+                    <h3 class="card-title">SYSTEM STATUS</h3>
+                </div>
+                <div class="status-pill-container">
+                    <div class="status-pill safe" id="status-pill">
+                        <span class="dot"></span>
+                        <span id="water-status">Checking...</span>
+                    </div>
+                </div>
+                <div class="card-header mt-auto">
+                    <h3 class="card-title">PURIFICATION SUGGESTION</h3>
+                </div>
+                <div class="suggestion-text" id="water-suggestion">
+                    Waiting for sensor data.
+                </div>
+            </div>
+        </section>
+
+        <section class="history-section">
+            <div class="card table-card">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>DATE</th>
+                                <th>TIME</th>
+                                <th>PH</th>
+                                <th>TURBIDITY</th>
+                                <th>STATUS</th>
+                                <th>SUGGESTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body">
+                            <!-- Rows dynamically generated -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Site Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <span class="logo-icon">💧</span>
+                    <span class="logo-text">Aqua<span class="text-highlight">Sense</span></span>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact Support</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AquaSense Systems. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
